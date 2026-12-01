@@ -1,0 +1,5 @@
+# verwijder.example en bewaar hierin je db wachtwoorden die je kan gebruiken om te testen.
+
+url=jdbc:mysql://localhost:3306/halodb
+user=root
+password=
