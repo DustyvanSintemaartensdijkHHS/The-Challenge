@@ -11,7 +11,7 @@
 
 <!-- Designed with FXForge. fxforge-meta theme="Graphite" accent="" font="System" -->
 
-<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nl.dreamteam.userdashcontroller" stylesheets="@theme.css" prefHeight="780" prefWidth="1240">
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nl.dreamteam.UserDashController" stylesheets="@theme.css" prefHeight="780" prefWidth="1240">
     <children>
         <VBox HBox.hgrow="ALWAYS" spacing="20" style="-fx-padding: 28;">
             <children>
