@@ -20,14 +20,14 @@
                         <VBox spacing="2">
                             <children>
                                 <Label text="Dashboard" styleClass="h2" />
-                                <Label text="Welkom terug, Jane — dit gebeurt er vandaag." styleClass="muted" />
+                                <Label fx:id="welkomLabel" text="Welkom terug, Jane — dit gebeurt er vandaag." styleClass="muted" />
                             </children>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS" maxWidth="25" />
                         <Label text="Prullenbak" styleClass="h3" />
-                        <Button fx:id="button1" text="Verbind" onAction="#verbindKnopGeklikt" styleClass="btn-primary,btn-pill" />
+                        <Button fx:id="verbindKnop" text="Verbind" onAction="#handleVerbind" styleClass="btn-primary,btn-pill" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Label fx:id="label1" text="JD" onMouseClicked="#profielKnopGeklikt" contentDisplay="GRAPHIC_ONLY" styleClass="h1,chip">
+                        <Label fx:id="profielFoto" text="JD" onMouseClicked="#handleProfiel" contentDisplay="GRAPHIC_ONLY" styleClass="h1,chip">
                             <properties fxfImage="images/user.png" />
                             <graphic>
                                 <Rectangle width="38" height="38" arcWidth="38" arcHeight="38">
@@ -48,13 +48,13 @@
                         <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6" styleClass="card" style="-fx-padding: 18;">
                             <children>
                                 <Label text="Punten" styleClass="muted" />
-                                <Label text="48.210" styleClass="stat-value" />
+                                <Label fx:id="puntenLabel" text="48.210" styleClass="stat-value" />
                             </children>
                         </VBox>
                         <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6" styleClass="card" style="-fx-padding: 18;">
                             <children>
                                 <Label text="Level" styleClass="muted" />
-                                <Label text="5" styleClass="stat-value" />
+                                <Label fx:id="levelLabel" text="5" styleClass="stat-value" />
                             </children>
                         </VBox>
                     </children>
@@ -67,17 +67,17 @@
                                     <children>
                                         <Label text="Recente interacties" styleClass="h3" />
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Button text="Alles bekijken" styleClass="btn-ghost,btn-sm" />
+                                        <Button fx:id="allesBekijkenKnop" text="Alles bekijken" onAction="#handleAllesBekijken" styleClass="btn-ghost,btn-sm" />
                                     </children>
                                 </HBox>
-                                <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+                                <TableView fx:id="interactieTabel" VBox.vgrow="ALWAYS">
                                     <columnResizePolicy>
                                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                                     </columnResizePolicy>
                                     <columns>
-                                        <TableColumn text="EventID" />
-                                        <TableColumn text="Soort" />
-                                        <TableColumn text="Punten" />
+                                        <TableColumn fx:id="eventIdKolom" text="EventID" />
+                                        <TableColumn fx:id="soortKolom" text="Soort" />
+                                        <TableColumn fx:id="puntenKolom" text="Punten" />
                                     </columns>
                                 </TableView>
                             </children>
@@ -91,10 +91,10 @@
                                             <children>
                                                 <Label text="Punten" />
                                                 <Region HBox.hgrow="ALWAYS" />
-                                                <Label text="72%" styleClass="muted" />
+                                                <Label fx:id="puntenDoelLabel" text="72%" styleClass="muted" />
                                             </children>
                                         </HBox>
-                                        <ProgressBar maxWidth="Infinity" progress="0.72" />
+                                        <ProgressBar fx:id="puntenDoelBalk" maxWidth="Infinity" progress="0.72" />
                                     </children>
                                 </VBox>
                                 <VBox spacing="6">
@@ -103,20 +103,20 @@
                                             <children>
                                                 <Label text="Leaderboard" />
                                                 <Region HBox.hgrow="ALWAYS" />
-                                                <Label text="45%" styleClass="muted" />
+                                                <Label fx:id="leaderboardDoelLabel" text="45%" styleClass="muted" />
                                             </children>
                                         </HBox>
-                                        <ProgressBar maxWidth="Infinity" progress="0.45" />
+                                        <ProgressBar fx:id="leaderboardDoelBalk" maxWidth="Infinity" progress="0.45" />
                                     </children>
                                 </VBox>
                                 <VBox spacing="6">
                                     <children>
-                                        <ProgressBar maxWidth="Infinity" progress="0.9" />
+                                        <ProgressBar fx:id="derdeDoelBalk" maxWidth="Infinity" progress="0.9" />
                                     </children>
                                 </VBox>
                                 <Separator />
                                 <Label text="Leaderboard" styleClass="h3" />
-                                <ListView fx:id="activityList" VBox.vgrow="ALWAYS">
+                                <ListView fx:id="leaderboardLijst" VBox.vgrow="ALWAYS">
                                     <items>
                                         <FXCollections fx:factory="observableArrayList">
                                             <String fx:value="1." />
